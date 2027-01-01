@@ -1,4 +1,4 @@
-Public Module ModDownload
+﻿Public Module ModDownload
 
 #Region "DlClient* | Minecraft 客户端"
 
@@ -6,7 +6,8 @@ Public Module ModDownload
     Public Const McDownloadLoginRequiredMessage As String = "需要登录正版账号后才能下载游戏！请在启动页选择【正版】并登录，然后再试。"
     Public ReadOnly Property CanDownloadMc As Boolean
         Get
-            Return HasDeveloperKey OrElse Settings.Get(Of Boolean)("HintBuy")
+            'PCLX：游戏下载不再要求必须登录微软正版账号（保留 McLaunchPrecheck 中的正版购买劝导）
+            Return True
         End Get
     End Property
 

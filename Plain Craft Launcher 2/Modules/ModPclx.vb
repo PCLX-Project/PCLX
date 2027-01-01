@@ -124,6 +124,7 @@ Public Module ModPclx
                 R("ColorBrushWhite") = New SolidColorBrush(New MyColor(255, 255, 255, 255))
                 R("ColorBrushCard") = New SolidColorBrush(New MyColor(255, 255, 255, 255))
                 R("ColorBrushHoverBg") = New SolidColorBrush(CType(Color8, Color))
+                R("ColorBrushBackgroundTransparentSidebar") = New SolidColorBrush(New MyColor(245, 254, 254, 254))
                 Return
             End If
             Dim IsDark = True
@@ -177,6 +178,7 @@ Public Module ModPclx
                 Res("ColorBrushWhite") = New SolidColorBrush(New MyColor(36, 41, 48))
                 Res("ColorBrushCard") = New SolidColorBrush(New MyColor(41, 47, 56))
                 Res("ColorBrushHoverBg") = New SolidColorBrush(New MyColor(48, 60, 80))
+                Res("ColorBrushBackgroundTransparentSidebar") = New SolidColorBrush(New MyColor(245, 32, 37, 45))
             Else
                 Res("ColorBrushHalfWhite") = New SolidColorBrush(New MyColor(85, 255, 255, 255))
                 Res("ColorBrushSemiWhite") = New SolidColorBrush(New MyColor(187, 255, 255, 255))
