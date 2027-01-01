@@ -368,7 +368,7 @@ Public Class FormMain
         '加载 UI
         InitializeComponent()
         'PCLX：品牌标题显示（必须在 InitializeComponent 之后，此时控件已实例化）
-        LabTitleInner.Text = "PCLX  " & PclxVersionTag
+        LabTitleInner.Text = PclxTitleText()
         Title = "PCLX　"
         RectLeftBorder.BorderThickness = New Thickness(0, 0, 1 / VisualTreeHelper.GetDpi(Me).DpiScaleX, 0)
         Opacity = 0
@@ -1323,7 +1323,8 @@ Public Class FormMain
     ''' 刷新次级页面的名称。
     ''' </summary>
     Public Sub PageNameRefresh(Type As PageStackData)
-        LabTitleInner.Text = PageNameGet(Type)
+        Dim SubName = PageNameGet(Type)
+        LabTitleInner.Text = If(SubName = "", PclxTitleText(), PclxTitleText(SubName))
     End Sub
     ''' <summary>
     ''' 刷新次级页面的名称。
@@ -1481,7 +1482,7 @@ Public Class FormMain
                     '子页面 → 另一个子页面，更新
                     AniStart({
                         AaOpacity(LabTitleInner, -LabTitleInner.Opacity, 130),
-                        AaCode(Sub() LabTitleInner.Text = PageName,, True),
+                        AaCode(Sub() LabTitleInner.Text = PclxTitleText(PageName),, True),
                         AaOpacity(LabTitleInner, 1, 150, 30)
                     }, "FrmMain Titlebar SubLayer")
                     If PageStack.Contains(Stack) Then
