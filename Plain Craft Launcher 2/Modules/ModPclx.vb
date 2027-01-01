@@ -1,4 +1,4 @@
-Imports System.Security.Cryptography
+﻿Imports System.Security.Cryptography
 
 ''' <summary>
 ''' PCLX 二次开发专用模块。
@@ -378,13 +378,13 @@ Public Module ModPclx
     ''' <summary>
     ''' 在 UI 线程执行函数并同步返回结果（若已在 UI 线程则直接执行）。
     ''' </summary>
-    Private Function RunInUiAndGet(Of T)(Func As Func(Of T)) As T
-        If RunInUi() Then Return Func()
+    Private Function RunInUiAndGet(Of T)(Factory As Func(Of T)) As T
+        If RunInUi() Then Return Factory()
         Dim Result As T = Nothing
         Dim DoneEvent As New ManualResetEventSlim(False)
         RunInUi(Sub()
                     Try
-                        Result = Func()
+                        Result = Factory()
                     Finally
                         DoneEvent.Set()
                     End Try
