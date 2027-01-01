@@ -20,15 +20,6 @@ Public Module ModPclx
     Public Const PclxBrandName As String = "PCLX"
 
     ''' <summary>
-    ''' 生成左上角标题栏文字：主页面为「PCLX 主版本号」，子页面为「PCLX - 子页面名」。
-    ''' </summary>
-    Public Function PclxTitleText(Optional SubPageName As String = "") As String
-        Dim ShortVer = PclxVersionTag.Split("-"c)(0)
-        If String.IsNullOrEmpty(SubPageName) Then Return PclxBrandName & " " & ShortVer
-        Return PclxBrandName & " - " & SubPageName
-    End Function
-
-    ''' <summary>
     ''' 公开源码仓库地址。
     ''' </summary>
     Public Const PclxRepoUrl As String = "https://github.com/PCLX-Project/PCLX"
