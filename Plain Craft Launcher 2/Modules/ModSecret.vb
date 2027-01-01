@@ -1,4 +1,4 @@
-'由于包含加解密等安全信息，本文件中的部分代码已被删除
+﻿'由于包含加解密等安全信息，本文件中的部分代码已被删除
 
 Friend Module ModSecret
 
@@ -135,11 +135,10 @@ Friend Module ModSecret
                 Brush.GradientStops.Add(New GradientStop With {.Offset = 0.4, .Color = New MyColor().FromHSL2(ColorHue, ColorSat * 0.7, 94)})
                 Brush.GradientStops.Add(New GradientStop With {.Offset = 1.1, .Color = New MyColor().FromHSL2(ColorHue + 15, ColorSat * 0.7, 94)})
                 FrmMain.PanForm.Background = Brush
+            ElseIf PclxIsDarkMode Then
+                FrmMain.PanForm.Background = New SolidColorBrush(New MyColor(24, 28, 34))
             Else
-                FrmMain.PanForm.Background = New MyColor(If(PclxIsDarkMode, New MyColor(24, 28, 34), New MyColor(245, 245, 245)))
-            End If
-            If PclxIsDarkMode Then
-                FrmMain.PanForm.Background = New MyColor(24, 28, 34)
+                FrmMain.PanForm.Background = New SolidColorBrush(New MyColor(245, 245, 245))
             End If
             FrmMain.PanForm.Background.Freeze()
         End Sub)
