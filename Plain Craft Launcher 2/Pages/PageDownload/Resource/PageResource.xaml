@@ -17,7 +17,7 @@
                 <Grid x:Name="PanPack" DockPanel.Dock="Right" Visibility="Collapsed" VerticalAlignment="Top" Margin="8,0,0,0">
                     <local:MyDropShadow CornerRadius="6" ShadowRadius="3.5" Margin="-1.5,0,-1.5,-3"
                                         Color="{DynamicResource ColorObject1}" Opacity="0.033" IsHitTestVisible="False" />
-                    <Border CornerRadius="6" Background="White" BorderBrush="{DynamicResource ColorBrushCardBorder}" BorderThickness="1"
+                    <Border CornerRadius="6" Background="{DynamicResource ColorBrushCard}" BorderBrush="{DynamicResource ColorBrushCardBorder}" BorderThickness="1"
                             SnapsToDevicePixels="True" UseLayoutRounding="True">
                         <local:MyIconTextButton x:Name="BtnSearchInstallModPack" Text="导入压缩包" CornerRadius="5" MinHeight="25"
                                                 LogoScale="0.85" LogoMargin="8,0,0,0" TextMargin="3.5,0,7,1" FontSize="12"

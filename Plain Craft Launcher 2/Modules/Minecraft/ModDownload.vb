@@ -1197,7 +1197,12 @@ Public Module ModDownload
                                  Optional Content As String = Nothing, Optional ContentType As String = Nothing) As JToken
         Dim Urls As New List(Of (Url As String, Timeout As Integer))
         Dim McimUrl As String = DlSourceModGet(Url)
-        If McimUrl <> Url Then
+        'PCLX：CurseForge 官方接口强制校验 API Key，未配置 Key 时直接走镜像源，避免 403 超时浪费
+        If Url.Contains("api.curseforge.com") AndAlso PclxGetCurseForgeKey() = "" AndAlso McimUrl <> Url Then
+            Urls.Add((McimUrl, 10))
+            Urls.Add((McimUrl, 20))
+            Urls.Add((McimUrl, 30))
+        ElseIf McimUrl <> Url Then
             Select Case Settings.Get(Of Integer)("ToolDownloadMod")
                 Case 0
                     Urls.Add((McimUrl, 10))

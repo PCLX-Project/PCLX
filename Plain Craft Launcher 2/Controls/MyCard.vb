@@ -74,12 +74,10 @@ Public Class MyCard
         ShadowGrid.Children.Add(AmbientShadow)
         ShadowGrid.Children.Add(MainShadow)
         Children.Insert(0, ShadowGrid)
-        Dim Fill As New LinearGradientBrush(Colors.White, Color.FromArgb(245, 254, 254, 254), New Point(0, 0), New Point(0, 1.5)) With {.MappingMode = BrushMappingMode.Absolute}
-        Fill.Freeze()
         MainBorder = New Border With {
-            .Background = Fill,
             .BorderThickness = New Thickness(1 / VisualTreeHelper.GetDpi(Me).DpiScaleX),
             .UseLayoutRounding = True, .SnapsToDevicePixels = True, .IsHitTestVisible = False}
+        MainBorder.SetResourceReference(Border.BackgroundProperty, "ColorBrushCard")
         MainBorder.SetResourceReference(Border.BorderBrushProperty, "ColorBrushCardBorder")
         CornerRadius = New CornerRadius(12)
         Children.Insert(1, MainBorder)

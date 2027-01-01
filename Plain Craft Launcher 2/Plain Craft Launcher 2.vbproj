@@ -258,6 +258,7 @@
     <Compile Include="Modules\ModDevelop.vb" />
     <Compile Include="Modules\Minecraft\ModWatcher.vb" />
     <Compile Include="Modules\ModSecret.vb" />
+    <Compile Include="Modules\ModPclx.vb" />
     <Compile Include="Pages\PageDownload\Resource\ResourcePicker.xaml.vb">
       <DependentUpon>ResourcePicker.xaml</DependentUpon>
     </Compile>

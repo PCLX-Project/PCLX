@@ -61,7 +61,10 @@
                             <RowDefinition Height="28" />
                             <RowDefinition Height="7" />
                             <RowDefinition Height="22" />
+                            <RowDefinition Height="12" />
+                            <RowDefinition Height="28" />
                             <RowDefinition Height="5" />
+                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <TextBlock Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Left" Text="来源" Margin="0,0,25,0" />
                         <local:MyComboBox x:Name="ComboDownloadMod" Grid.Row="0" Grid.ColumnSpan="2" local:SettingService.Key="ToolDownloadMod" Grid.Column="1">
@@ -87,6 +90,12 @@
                         <TextBlock Grid.Row="6" VerticalAlignment="Center" HorizontalAlignment="Left" Text="资源简介" Margin="0,0,25,0" />
                         <local:MyCheckBox Grid.Row="6" Grid.Column="1" HorizontalAlignment="Left" Text="自动翻译为中文" local:SettingService.Key="ToolDownloadTranslateDescription"
                                           ToolTip="显示由 MCIM 提供的中文翻译" />
+                        <TextBlock Grid.Row="8" VerticalAlignment="Center" HorizontalAlignment="Left" Text="CurseForge API Key" Margin="0,0,25,0"
+                                   ToolTip="用于直连 CurseForge 官方接口。留空时自动使用国内 MCIM 公益镜像，无需填写。" />
+                        <local:MyTextBox Grid.Row="8" Grid.Column="1" local:SettingService.Key="ToolCurseForgeKey" HintText="留空则自动使用镜像源（推荐普通玩家留空）"
+                                         ToolTip="可选填你自己的 CurseForge API Key（本地加密保存，不会上传）。&#xa;不填时默认走 MCIM 镜像；也可在 PCL 目录放置 curseforge.key 文件或设置环境变量 PCL_CURSEFORGE_API_KEY。" />
+                        <TextBlock Grid.Row="10" Grid.Column="1" Opacity="0.55" TextWrapping="Wrap" FontSize="11.5"
+                                   Text="默认无需任何 Key 即可下载 Mod。若使用自建 CurseForge Key，可在 https://console.curseforge.com 申请后粘贴到此处（或写入 exe 同级 PCL\curseforge.key 文件）。" />
                     </Grid>
                 </StackPanel>
             </local:MyCard>
@@ -146,9 +155,8 @@
                             <local:ValidateFolderPath UseMinecraftCharCheck="False" />
                         </local:MyTextBox.ValidateRules>
                     </local:MyTextBox>
-                    <local:MyCheckBox Margin="0,5,0,4" Text="匿名数据收集" Grid.Row="6" Height="22" Grid.ColumnSpan="2"
-                        x:Name="CheckSystemTelemetry" local:SettingService.Key="SystemSystemTelemetry" 
-                        ToolTip="当下载失败、PCL 出错、游戏崩溃等事件时，PCL 会匿名上报情况，以通知龙猫 “哦吼，出错了”，让龙猫能更好地修 Bug……&#xa;你可以关闭上报，不过龙猫就不知道你遇到了什么 Bug 了……&#13;PCL 不会上传或收集任何个人信息，包括上报的东西里面也没有！&#xa;详情：https://github.com/Meloong-Git/PCL/discussions/7036" />
+                    <local:MyCheckBox Margin="0,5,0,4" Text="匿名数据收集（PCLX 已禁用上报，无需开启）" Grid.Row="6" Height="22" Grid.ColumnSpan="2"
+                        x:Name="CheckSystemTelemetry" local:SettingService.Key="SystemSystemTelemetry" IsEnabled="False" ToolTip="PCLX 版本已将上报服务器地址置空，不会向任何服务器上报使用数据。" />
                     <Grid Height="35" Grid.Row="7" Grid.ColumnSpan="5" Margin="0,12,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" SharedSizeGroup="Button" />
@@ -159,14 +167,8 @@
                         <local:MyButton Grid.Column="1" x:Name="BtnSystemSettingExp" MinWidth="140" Text="导出设置" Padding="13,0" Margin="0,0,20,0" />
                         <local:MyButton Grid.Column="2" x:Name="BtnSystemSettingImp" MinWidth="140" Text="导入设置" Padding="13,0" Margin="0,0,20,0" />
                     </Grid>
-                    <Grid Height="35" Grid.Row="8" Grid.ColumnSpan="5" Margin="0,12,0,0" x:Name="PanDonate">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" SharedSizeGroup="Button" />
-                            <ColumnDefinition Width="Auto" SharedSizeGroup="Button" />
-                        </Grid.ColumnDefinitions>
-                        <local:MyButton Grid.Column="0" x:Name="BtnSystemIdentify" MinWidth="140" Text="复制识别码" Padding="13,0" Margin="0,0,20,0" />
-                        <local:MyButton Grid.Column="1" x:Name="BtnSystemUnlock" MinWidth="140" Text="输入土豆码" Padding="13,0" Margin="0,0,20,0" />
-                    </Grid>
+                    <TextBlock Grid.Row="8" Grid.ColumnSpan="5" Opacity="0.6" TextWrapping="Wrap" FontSize="12" Margin="0,10,0,0"
+                               Text="PCLX 自动更新直接获取官方 GitHub Releases 与 PCLX 官网直链，无需土豆码、无需赞助解锁。更新前会自动校验 SHA-256。" />
                 </Grid>
             </local:MyCard>
 

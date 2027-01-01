@@ -67,7 +67,7 @@ Public Class MyMenuItem
             BackName = "ColorBrush6"
             ForeName = "ColorBrush3"
         ElseIf IsMouseOver OrElse IsChecked Then
-            BackName = "ColorBrush8"
+            BackName = "ColorBrushHoverBg"
             ForeName = "ColorBrush3"
         Else
             BackName = "ColorBrushWhite"

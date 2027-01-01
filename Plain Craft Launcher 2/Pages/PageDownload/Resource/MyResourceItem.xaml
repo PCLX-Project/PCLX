@@ -20,7 +20,7 @@
     </Grid.RowDefinitions>
     <!-- Logo -->
     <Border Name="LogoBorder" Grid.Column="1" Grid.Row="1" Grid.RowSpan="3" IsHitTestVisible="False" SnapsToDevicePixels="True" UseLayoutRounding="True"
-            HorizontalAlignment="Right" VerticalAlignment="Center" Width="51" Height="51" Background="White">
+            HorizontalAlignment="Right" VerticalAlignment="Center" Width="51" Height="51" Background="{DynamicResource ColorBrushCard}">
         <Border.Clip>
             <RectangleGeometry Rect="0,0,51,51" RadiusX="6" RadiusY="6" />
         </Border.Clip>
