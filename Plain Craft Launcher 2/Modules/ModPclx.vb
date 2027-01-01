@@ -352,7 +352,7 @@ Public Module ModPclx
                 Dim DoRestart = RunInUiAndGet(Of Integer)(
                     Function()
                         Return MyMsgBox("PCLX 更新包已下载完成" & If(ExpectedSha.Length = 64, "并通过 SHA-256 校验", "") & "！" & vbCrLf &
-                                        "点击“现在重启”后启动器将自动关闭、替换旧版本并重新启动。",
+                                        "点击「现在重启」后启动器将自动关闭、替换旧版本并重新启动。",
                                         "准备就绪", "现在重启更新", "稍后手动重启")
                     End Function)
                 If DoRestart = 1 Then
