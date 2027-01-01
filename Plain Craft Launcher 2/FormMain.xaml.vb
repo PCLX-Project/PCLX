@@ -1,4 +1,4 @@
-Imports System.ComponentModel
+﻿Imports System.ComponentModel
 Imports System.Windows.Interop
 
 Public Class FormMain
@@ -362,14 +362,14 @@ Public Class FormMain
         '刷新主题
         ThemeCheckAll(False)
         ThemeRefresh(Settings.Get(Of Integer)("UiLauncherTheme"))
-        'PCLX：品牌标题显示与单实例窗口查找隔离
-        LabTitleInner.Text = "PCLX  " & PclxVersionTag
-        Title = "PCLX　"
         '注册拖拽事件（不能直接加 Handles，否则没用；#6340）
         [AddHandler](DragDrop.DragEnterEvent, New DragEventHandler(AddressOf HandleDrag), handledEventsToo:=True)
         [AddHandler](DragDrop.DragOverEvent, New DragEventHandler(AddressOf HandleDrag), handledEventsToo:=True)
         '加载 UI
         InitializeComponent()
+        'PCLX：品牌标题显示（必须在 InitializeComponent 之后，此时控件已实例化）
+        LabTitleInner.Text = "PCLX  " & PclxVersionTag
+        Title = "PCLX　"
         RectLeftBorder.BorderThickness = New Thickness(0, 0, 1 / VisualTreeHelper.GetDpi(Me).DpiScaleX, 0)
         Opacity = 0
         '开启管理员权限下的文件拖拽
