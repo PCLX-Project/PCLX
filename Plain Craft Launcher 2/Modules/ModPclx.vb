@@ -118,7 +118,7 @@ Public Module ModPclx
                 SetGrayPair(R, "ColorGray6", ColorGray6)
                 SetGrayPair(R, "ColorGray7", ColorGray7)
                 SetGrayPair(R, "ColorGray8", ColorGray8)
-                R("ColorBrushSemiTransparent") = New SolidColorBrush(New MyColor(1, CType(Color8, Color)))
+                R("ColorBrushSemiTransparent") = New SolidColorBrush(New MyColor(1D, CType(Color8, Color)))
                 R("ColorBrushHalfWhite") = New SolidColorBrush(New MyColor(85, 255, 255, 255))
                 R("ColorBrushSemiWhite") = New SolidColorBrush(New MyColor(187, 255, 255, 255))
                 R("ColorBrushWhite") = New SolidColorBrush(New MyColor(255, 255, 255, 255))
@@ -138,7 +138,7 @@ Public Module ModPclx
                 Color7 = New MyColor().FromHSL2(218, 32, 20)
                 Color8 = New MyColor().FromHSL2(213, 80, 93)
                 ColorBg0 = New MyColor().FromHSL2(215, 30, 32)
-                ColorBg1 = New MyColor(200, Color7)
+                ColorBg1 = New MyColor(200D, Color7)
                 ColorGray1 = New MyColor(232, 234, 238)
                 ColorGray2 = New MyColor(185, 189, 196)
                 ColorGray3 = New MyColor(148, 153, 161)
@@ -147,7 +147,7 @@ Public Module ModPclx
                 ColorGray6 = New MyColor(52, 66, 84)
                 ColorGray7 = New MyColor(34, 39, 46)
                 ColorGray8 = New MyColor(24, 28, 34)
-                ColorSemiTransparent = New MyColor(1, Color7)
+                ColorSemiTransparent = New MyColor(1D, Color7)
             End If
 
             Dim Res = Application.Current.Resources
