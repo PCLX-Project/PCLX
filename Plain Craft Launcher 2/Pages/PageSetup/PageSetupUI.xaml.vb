@@ -1,4 +1,4 @@
-Public Class PageSetupUI
+﻿Public Class PageSetupUI
 
     Private Sub PageSetupUI_Loaded(sender As Object, e As RoutedEventArgs) Handles Me.Loaded
         '重复加载部分
@@ -335,7 +335,7 @@ Refresh:
     End Sub
 
     'PCLX 蓝色微调
-    Private Sub CheckBlueCustom_Change(sender As Object, e As RouteEventArgs) Handles CheckBlueCustom.Change
+    Private Sub CheckBlueCustom_Change() Handles CheckBlueCustom.Change
         PclxApplyBlueTuneVisibility()
         ThemeRefresh()
     End Sub
